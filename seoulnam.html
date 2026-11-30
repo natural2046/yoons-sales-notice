@@ -235,17 +235,38 @@
   .bs-tag { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(0,99,0,0.12);
     color: var(--good-text); margin-left: 4px; vertical-align: middle; white-space: nowrap; }
   .bs-tag-manual { background: var(--grid); color: var(--muted); }
-  .bs-cap { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin: 14px 0; }
-  .bs-cap-head { display:flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
-  .bs-bar { height: 12px; border-radius: 999px; background: var(--grid); overflow: hidden; }
-  .bs-bar-fill { height: 100%; background: var(--grp-new); border-radius: 999px; }
+  .bs-cap { background: linear-gradient(135deg, #ED1B23 0%, #B3131A 100%); color: #fff; border-radius: 14px;
+    padding: 18px 22px; margin: 16px 0; box-shadow: 0 6px 18px rgba(237,27,35,0.28); }
+  .bs-cap-top { display:flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+  .bs-cap-label { font-size: 18px; font-weight: 900; letter-spacing: -0.2px; }
+  .bs-cap-sub { font-size: 12px; opacity: 0.92; }
+  .bs-cap-big { display:flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 10px 0 8px; }
+  .bs-cap-num { font-size: 46px; font-weight: 900; line-height: 1; color: #FFE45C; font-variant-numeric: tabular-nums; }
+  .bs-cap-den { font-size: 20px; font-weight: 800; }
+  .bs-cap-pct { font-size: 14px; font-weight: 800; background: #fff; color: #B3131A; border-radius: 999px; padding: 3px 12px; }
+  .bs-bar { border-radius: 999px; overflow: hidden; }
+  .bs-bar-fill { height: 100%; border-radius: 999px; }
+  .bs-cap .bs-bar { height: 16px; background: rgba(255,255,255,0.28); }
+  .bs-cap .bs-bar-fill { background: #FFE45C; box-shadow: 0 0 10px rgba(255,228,92,0.7); }
+  .bs-chips { display:flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 4px; }
+  .bs-chip { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.35); border-radius: 10px; padding: 8px 14px; display:flex; flex-direction: column; gap: 2px; min-width: 120px; }
+  .bs-chip-label { font-size: 11.5px; opacity: 0.92; }
+  .bs-chip-value { font-size: 20px; font-weight: 900; }
+  .bs-cap-note { margin-top: 10px; font-size: 12.5px; line-height: 1.6; background: rgba(0,0,0,0.18); border-radius: 8px; padding: 9px 12px; }
+  .bs-cap-ref { margin-top: 10px; font-size: 13px; font-weight: 700; color: #FFE45C; }
   .bs-sub { font-size: 10.5px; color: var(--text-secondary); margin-top: 2px; white-space: nowrap; }
   .bs-ok { color: var(--good-text); font-weight: 700; }
   .bs-no { color: var(--muted); }
   .bs-wait { color: var(--muted); font-size: 12px; }
-  .promo-ended-head { font-size: 13px; font-weight: 700; color: var(--muted); margin: 8px 0 -4px; }
+  details.promo-ended-details { margin: 18px 0 8px; }
+  summary.promo-ended-head { cursor: pointer; list-style: none; font-size: 13.5px; font-weight: 700; color: var(--muted);
+    background: var(--grid); border-radius: 12px; padding: 12px 16px; display:flex; flex-wrap: wrap; align-items:center; gap: 8px; user-select: none; }
+  summary.promo-ended-head::-webkit-details-marker { display: none; }
+  summary.promo-ended-head:hover { filter: brightness(0.97); }
+  .promo-ended-open { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+  details.promo-ended-details[open] .promo-ended-open { display: none; }
   .promo-ended-badge { display:inline-block; font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px;
-    background: var(--grid); color: var(--muted); margin-right: 6px; }
+    background: var(--muted); color: #fff; }
   .promo-ended { background: var(--grid); border-radius: 14px; padding: 4px 12px 12px; margin-top: 10px;
     filter: grayscale(1); opacity: 0.72; }
   .promo-ended section { margin-bottom: 0; }
@@ -1917,14 +1938,15 @@
         </div>
         
         <div class="bs-cap">
-          <div class="bs-cap-head"><span>통합 신규 선착순 현황 (영어교실·IGSE아카데미·영어숲·우영 전국 합계)</span>
-            <b>0명 / 5,000명 · 집계 전 (12월 1일 시작)</b></div>
+          <div class="bs-cap-top"><span class="bs-cap-label">🔥 통합 신규 선착순 현황</span>
+            <span class="bs-cap-sub">영어교실 · IGSE아카데미 · 영어숲 · 우영 전국 합계 &nbsp;|&nbsp; 신규회원 장학금 페스타 선착순 5,000명</span></div>
+          <div class="bs-cap-big"><span class="bs-cap-num">0</span><span class="bs-cap-den">/ 5,000명</span><span class="bs-cap-pct">집계 전 · 12월 1일 시작</span></div>
           <div class="bs-bar"><div class="bs-bar-fill" style="width:0%"></div></div>
-          <div class="ref-formula-note" style="margin-top:8px;">
+          <div class="bs-cap-note">
             신규회원 장학금 페스타는 영어교실·학원(IGSE·영어숲)·우영 신규 회원을 <b>통합해 선착순 5,000명</b>까지 지원합니다. 12월부터 실적 파일의
-            브랜드별 신규회원 수를 합산해 이 곳에 달성 현황을 표시합니다.<br>
-            <b>참고(프로모션 대상 기간 아님):</b> 11월 현재(2026-11-29 기준) 통합 신규 705명 — 영어교실 198명 · IGSE아카데미 120명 · 영어숲 96명 · 우리집앞영어교실(우영) 291명
-          </div>
+            브랜드별 신규회원 수를 합산해 이 곳에 달성 현황을 표시합니다.</div>
+          <div class="bs-cap-ref">참고 (프로모션 대상 기간 아님) · 11월 현재(2026-11-29 기준) 통합 신규 <b>705명</b></div>
+          <div class="bs-chips"><div class="bs-chip"><span class="bs-chip-label">영어교실 (11월 현재)</span><span class="bs-chip-value">198명</span></div><div class="bs-chip"><span class="bs-chip-label">IGSE아카데미 (11월 현재)</span><span class="bs-chip-value">120명</span></div><div class="bs-chip"><span class="bs-chip-label">영어숲 (11월 현재)</span><span class="bs-chip-value">96명</span></div><div class="bs-chip"><span class="bs-chip-label">우리집앞영어교실(우영) (11월 현재)</span><span class="bs-chip-value">291명</span></div></div>
         </div>
         <div class="promo-stats">
           <div class="promo-stat"><span class="promo-stat-label">신규모집 페스타 조건 충족 센터</span><span class="promo-stat-value">0개 / 25개</span></div>
@@ -2209,10 +2231,10 @@
       </div>
     </section>
 
-    <section>
-      <div class="promo-ended-head"><span class="promo-ended-badge">종료</span> 아래는 종료된 가을 신학기 프로모션(8~9월 신규 · 지원금 11월 중순 집행)의 최종 현황입니다.</div>
-    </section>
-    <div class="promo-ended">
+    <details class="promo-ended-details">
+      <summary class="promo-ended-head"><span class="promo-ended-badge">종료</span>
+        🍂 가을 신학기 신규 회원 모집 프로모션 (8~9월 · 지원금 11월 중순 집행) <span class="promo-ended-open">클릭하여 최종 현황 보기 ▾</span></summary>
+      <div class="promo-ended">
       
     <section>
       <div class="card promo-summary-card">
@@ -2578,7 +2600,8 @@
       </div>
     </section>
     
-    </div>
+      </div>
+    </details>
     
   </div>
   

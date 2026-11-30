@@ -235,17 +235,38 @@
   .bs-tag { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(0,99,0,0.12);
     color: var(--good-text); margin-left: 4px; vertical-align: middle; white-space: nowrap; }
   .bs-tag-manual { background: var(--grid); color: var(--muted); }
-  .bs-cap { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin: 14px 0; }
-  .bs-cap-head { display:flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
-  .bs-bar { height: 12px; border-radius: 999px; background: var(--grid); overflow: hidden; }
-  .bs-bar-fill { height: 100%; background: var(--grp-new); border-radius: 999px; }
+  .bs-cap { background: linear-gradient(135deg, #ED1B23 0%, #B3131A 100%); color: #fff; border-radius: 14px;
+    padding: 18px 22px; margin: 16px 0; box-shadow: 0 6px 18px rgba(237,27,35,0.28); }
+  .bs-cap-top { display:flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+  .bs-cap-label { font-size: 18px; font-weight: 900; letter-spacing: -0.2px; }
+  .bs-cap-sub { font-size: 12px; opacity: 0.92; }
+  .bs-cap-big { display:flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 10px 0 8px; }
+  .bs-cap-num { font-size: 46px; font-weight: 900; line-height: 1; color: #FFE45C; font-variant-numeric: tabular-nums; }
+  .bs-cap-den { font-size: 20px; font-weight: 800; }
+  .bs-cap-pct { font-size: 14px; font-weight: 800; background: #fff; color: #B3131A; border-radius: 999px; padding: 3px 12px; }
+  .bs-bar { border-radius: 999px; overflow: hidden; }
+  .bs-bar-fill { height: 100%; border-radius: 999px; }
+  .bs-cap .bs-bar { height: 16px; background: rgba(255,255,255,0.28); }
+  .bs-cap .bs-bar-fill { background: #FFE45C; box-shadow: 0 0 10px rgba(255,228,92,0.7); }
+  .bs-chips { display:flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 4px; }
+  .bs-chip { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.35); border-radius: 10px; padding: 8px 14px; display:flex; flex-direction: column; gap: 2px; min-width: 120px; }
+  .bs-chip-label { font-size: 11.5px; opacity: 0.92; }
+  .bs-chip-value { font-size: 20px; font-weight: 900; }
+  .bs-cap-note { margin-top: 10px; font-size: 12.5px; line-height: 1.6; background: rgba(0,0,0,0.18); border-radius: 8px; padding: 9px 12px; }
+  .bs-cap-ref { margin-top: 10px; font-size: 13px; font-weight: 700; color: #FFE45C; }
   .bs-sub { font-size: 10.5px; color: var(--text-secondary); margin-top: 2px; white-space: nowrap; }
   .bs-ok { color: var(--good-text); font-weight: 700; }
   .bs-no { color: var(--muted); }
   .bs-wait { color: var(--muted); font-size: 12px; }
-  .promo-ended-head { font-size: 13px; font-weight: 700; color: var(--muted); margin: 8px 0 -4px; }
+  details.promo-ended-details { margin: 18px 0 8px; }
+  summary.promo-ended-head { cursor: pointer; list-style: none; font-size: 13.5px; font-weight: 700; color: var(--muted);
+    background: var(--grid); border-radius: 12px; padding: 12px 16px; display:flex; flex-wrap: wrap; align-items:center; gap: 8px; user-select: none; }
+  summary.promo-ended-head::-webkit-details-marker { display: none; }
+  summary.promo-ended-head:hover { filter: brightness(0.97); }
+  .promo-ended-open { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+  details.promo-ended-details[open] .promo-ended-open { display: none; }
   .promo-ended-badge { display:inline-block; font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px;
-    background: var(--grid); color: var(--muted); margin-right: 6px; }
+    background: var(--muted); color: #fff; }
   .promo-ended { background: var(--grid); border-radius: 14px; padding: 4px 12px 12px; margin-top: 10px;
     filter: grayscale(1); opacity: 0.72; }
   .promo-ended section { margin-bottom: 0; }
@@ -410,7 +431,7 @@
   <div class="tab-nav">
     <button class="tab-btn active" data-tab="performance" id="tabBtnPerf">📊 실적 현황</button>
     <button class="tab-btn" data-tab="extras" id="tabBtnExtras">🎯 전략상품 (YES멤버스, 패키지현황)</button>
-    <button class="tab-btn" data-tab="promotion" id="tabBtnPromo">🍂 프로모션 현황</button>
+    <button class="tab-btn" data-tab="promotion" id="tabBtnPromo">🎍 프로모션 현황</button>
     
   </div>
 
@@ -1002,6 +1023,170 @@
   <div class="tab-panel" id="tabPanel-promotion">
     
     <section>
+      <div class="card promo-summary-card bs-card">
+        <h2>🎍 2027 윤선생 새학기 페스타 · 빅시즌 프로모션 <span class="bs-live-badge">진행 예정 · 2026년 12월 ~ 2027년 3월</span></h2>
+        <div class="card-sub">출처: 홈사업팀 공문 홈사업팀-공문-26-102 (2026.11.25) · 센터 대상 프로모션만 수록 · 현장 활성화를 위한 세부사항은 일부 변경될 수 있습니다.</div>
+        <div class="bs-promo-grid">
+          <div class="bs-promo-item">
+            <div class="bs-promo-title">① 신규모집 페스타 <span class="bs-tag">실적 파일로 자동 집계</span></div>
+            <ul>
+              <li><b>대상·기간:</b> 전국 영어교실 센터 · 2026년 12월 ~ 2027년 3월</li>
+              <li><b>지원 기준:</b> 신규 회원수 × 1만원 (전월 대비 <b>순증</b>한 달은 신규 회원수 × <b>1.5만원</b>)</li>
+              <li><b>기본 조건:</b> 당월 가입 <b>2명 이상</b>일 때 지원</li>
+              <li><b>지급:</b> 매월 실적을 평가하여 <b>익월</b> 지급</li>
+            </ul>
+          </div>
+          <div class="bs-promo-item">
+            <div class="bs-promo-title">② 영어력 부스터 챌린지 SNS 인증 이벤트 <span class="bs-tag bs-tag-manual">접수형</span></div>
+            <ul>
+              <li><b>대상·기간:</b> 영어교실 센터 사장·교사 · 2026년 12월 (지급 2027년 1월)</li>
+              <li><b>내용:</b> 회원별 부스터 챌린지(학습 계획표)를 작성해 센터/교사 SNS에 올리고 링크를 접수하면 <b>5천원 기프티콘</b> 지원</li>
+              <li><b>링크:</b> <a href="https://yoons-winter-booster-2027.web.app/" target="_blank" rel="noopener noreferrer">부스터 챌린지 사이트</a> ·
+                <a href="https://forms.gle/GhBvxugnRGMet5rC9" target="_blank" rel="noopener noreferrer">이벤트 접수</a></li>
+              <li><b>유의:</b> 회원 개인정보·얼굴은 가리고, 사진 게시 시 초상권 이용에 대한 사전 동의를 받아 주세요.</li>
+            </ul>
+          </div>
+          <div class="bs-promo-item">
+            <div class="bs-promo-title">③ 신학기 윤스데이 페스타 (Do it, Yoon's day!) <span class="bs-tag bs-tag-manual">접수형</span></div>
+            <ul>
+              <li><b>대상·기간:</b> 영어교실 센터 · 2027년 3월</li>
+              <li><b>내용:</b> 야외 홍보 <b>3회 이상</b> 인증 시 <b>3만원 기프티콘</b> 지원 (로컬 야외 영업활동 지원)</li>
+              <li><b>인증 조건:</b> 서로 다른 3일 이상 · 날짜 표기 필수(타임스탬프 카메라 앱 등 활용)</li>
+              <li><b>접수:</b> <a href="https://forms.gle/PJFtqpy1Wr32UwVUA" target="_blank" rel="noopener noreferrer">윤스데이 접수 링크</a> · 상세안은 별도 공문 예정</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="bs-cap">
+          <div class="bs-cap-top"><span class="bs-cap-label">🔥 통합 신규 선착순 현황</span>
+            <span class="bs-cap-sub">영어교실 · IGSE아카데미 · 영어숲 · 우영 전국 합계 &nbsp;|&nbsp; 신규회원 장학금 페스타 선착순 5,000명</span></div>
+          <div class="bs-cap-big"><span class="bs-cap-num">0</span><span class="bs-cap-den">/ 5,000명</span><span class="bs-cap-pct">집계 전 · 12월 1일 시작</span></div>
+          <div class="bs-bar"><div class="bs-bar-fill" style="width:0%"></div></div>
+          <div class="bs-cap-note">
+            신규회원 장학금 페스타는 영어교실·학원(IGSE·영어숲)·우영 신규 회원을 <b>통합해 선착순 5,000명</b>까지 지원합니다. 12월부터 실적 파일의
+            브랜드별 신규회원 수를 합산해 이 곳에 달성 현황을 표시합니다.</div>
+          <div class="bs-cap-ref">참고 (프로모션 대상 기간 아님) · 11월 현재(2026-11-29 기준) 통합 신규 <b>705명</b></div>
+          <div class="bs-chips"><div class="bs-chip"><span class="bs-chip-label">영어교실 (11월 현재)</span><span class="bs-chip-value">198명</span></div><div class="bs-chip"><span class="bs-chip-label">IGSE아카데미 (11월 현재)</span><span class="bs-chip-value">120명</span></div><div class="bs-chip"><span class="bs-chip-label">영어숲 (11월 현재)</span><span class="bs-chip-value">96명</span></div><div class="bs-chip"><span class="bs-chip-label">우리집앞영어교실(우영) (11월 현재)</span><span class="bs-chip-value">291명</span></div></div>
+        </div>
+        <div class="promo-stats">
+          <div class="promo-stat"><span class="promo-stat-label">신규모집 페스타 조건 충족 센터</span><span class="promo-stat-value">0개 / 8개</span></div>
+          <div class="promo-stat"><span class="promo-stat-label">지원 예정 누계 (신규모집 페스타)</span><span class="promo-stat-value">0원</span></div>
+          <div class="promo-stat"><span class="promo-stat-label">집계 상태</span><span class="promo-stat-value" style="font-size:14px;">12월 시작 전 (집계 대기)</span></div>
+        </div>
+        <div class="ref-formula-note">
+          <b>안내:</b> ①은 센터의 영어교실 신규 회원 수 기준입니다. "전월 대비 순증"은 해당 월 실회원수가 전월 마감 실회원수보다 늘었는지로 판단했습니다(공문에 세부 정의가 없어 확인 후 조정될 수 있음).
+          진행 중인 달은 잠정치이며 월 마감 후 확정됩니다. ②·③은 접수형 이벤트라 실적 파일로 자동 집계되지 않습니다.
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <h2>센터별 신규모집 페스타 현황 (8개 센터)</h2>
+        <div class="card-sub">월별 신규회원 수와 월별 지원 예정 금액(조건: 당월 신규 2명 이상, 신규 × 1만원 / 순증 시 × 1.5만원)을 센터별로 확인할 수 있습니다. 12월 이후 실적이 들어오는 대로 채워집니다.</div>
+        <div class="table-scroll">
+          <table id="bigSeasonTable">
+            <thead>
+              <tr>
+                <th style="text-align:left;" class="sortable-th sort-active" data-sort-key="name">센터<span class="sort-arrow">▲</span></th>
+                
+                <th class="sortable-th" data-sort-key="bs-202612">12월 신규회원<span class="sort-arrow"></span></th><th class="sortable-th" data-sort-key="bs-202701">1월 신규회원<span class="sort-arrow"></span></th><th class="sortable-th" data-sort-key="bs-202702">2월 신규회원<span class="sort-arrow"></span></th><th class="sortable-th" data-sort-key="bs-202703">3월 신규회원<span class="sort-arrow"></span></th>
+                <th class="sortable-th" data-sort-key="bs-total">지원 예정 금액 합계<span class="sort-arrow"></span></th>
+              </tr>
+            </thead>
+            <tbody>
+              
+        <tr>
+          <td class="sticky-col" data-key="name" data-sort-value="교실경주남부">
+            <div class="center-name">교실경주남부</div>
+            <div class="center-sub">김진이 사장님</div>
+          </td>
+          
+          <td class="num" data-key="bs-202612" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-total" data-sort-value=""><b>—</b></td>
+        </tr>
+
+        <tr>
+          <td class="sticky-col" data-key="name" data-sort-value="교실구미지산">
+            <div class="center-name">교실구미지산</div>
+            <div class="center-sub">장윤희 사장님</div>
+          </td>
+          
+          <td class="num" data-key="bs-202612" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-total" data-sort-value=""><b>—</b></td>
+        </tr>
+
+        <tr>
+          <td class="sticky-col" data-key="name" data-sort-value="교실김천">
+            <div class="center-name">교실김천</div>
+            <div class="center-sub">이현주 사장님</div>
+          </td>
+          
+          <td class="num" data-key="bs-202612" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-total" data-sort-value=""><b>—</b></td>
+        </tr>
+
+        <tr>
+          <td class="sticky-col" data-key="name" data-sort-value="교실상주">
+            <div class="center-name">교실상주</div>
+            <div class="center-sub">김경숙 사장님</div>
+          </td>
+          
+          <td class="num" data-key="bs-202612" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-total" data-sort-value=""><b>—</b></td>
+        </tr>
+
+        <tr>
+          <td class="sticky-col" data-key="name" data-sort-value="교실안동">
+            <div class="center-name">교실안동</div>
+            <div class="center-sub">박해원 사장님</div>
+          </td>
+          
+          <td class="num" data-key="bs-202612" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-total" data-sort-value=""><b>—</b></td>
+        </tr>
+
+        <tr>
+          <td class="sticky-col" data-key="name" data-sort-value="교실영주">
+            <div class="center-name">교실영주</div>
+            <div class="center-sub">김영환 사장님</div>
+          </td>
+          
+          <td class="num" data-key="bs-202612" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-total" data-sort-value=""><b>—</b></td>
+        </tr>
+
+        <tr>
+          <td class="sticky-col" data-key="name" data-sort-value="교실포항남부">
+            <div class="center-name">교실포항남부</div>
+            <div class="center-sub">김윤로즈마리 사장님</div>
+          </td>
+          
+          <td class="num" data-key="bs-202612" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-total" data-sort-value=""><b>—</b></td>
+        </tr>
+
+        <tr>
+          <td class="sticky-col" data-key="name" data-sort-value="교실포항서부">
+            <div class="center-name">교실포항서부</div>
+            <div class="center-sub">강윤순 사장님</div>
+          </td>
+          
+          <td class="num" data-key="bs-202612" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-total" data-sort-value=""><b>—</b></td>
+        </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <details class="promo-ended-details">
+      <summary class="promo-ended-head"><span class="promo-ended-badge">종료</span>
+        🍂 가을 신학기 신규 회원 모집 프로모션 (8~9월 · 지원금 11월 중순 집행) <span class="promo-ended-open">클릭하여 최종 현황 보기 ▾</span></summary>
+      <div class="promo-ended">
+      
+    <section>
       <div class="card promo-summary-card">
         <h2>🍂 가을 신학기 신규 회원 모집 프로모션</h2>
         <div class="card-sub">내용: 8~9월 합산 신규 회원 × 10,000원 지원 &nbsp;·&nbsp; 지원 조건: 8~9월 센터 합산 3명 이상 모집 시 지원 &nbsp;·&nbsp; 집행 시기: 11월 중순</div>
@@ -1143,6 +1328,9 @@
         </div>
       </div>
     </section>
+    
+      </div>
+    </details>
     
   </div>
   
