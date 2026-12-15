@@ -262,6 +262,18 @@
   .bs-chip-value { font-size: 20px; font-weight: 900; }
   .bs-cap-note { margin-top: 10px; font-size: 12.5px; line-height: 1.6; background: rgba(0,0,0,0.18); border-radius: 8px; padding: 9px 12px; }
   .bs-cap-ref { margin-top: 10px; font-size: 13px; font-weight: 700; color: #FFE45C; }
+  .bs-goal-line { margin-top: 3px; display:flex; align-items:center; justify-content:flex-end; gap:5px; font-size: 11px; white-space: nowrap; }
+  .bs-goal-k { color: var(--muted); }
+  .bs-goal-v { color: var(--text-secondary); font-weight: 700; }
+  .bs-goal-pct { display:inline-block; border-radius: 999px; padding: 0 7px; font-size: 11px; font-weight: 800; line-height: 1.5; }
+  .bs-goal-pct.bs-pct-hi { background:#DDF3E3; color:#17723A; }
+  .bs-goal-pct.bs-pct-mid { background:#FFF0C7; color:#8A5A00; }
+  .bs-goal-pct.bs-pct-lo { background:#FDE1E2; color:#B3131A; }
+  .bs-gbar { height: 6px; background:#ECECEC; border-radius:999px; overflow:hidden; margin-top:4px; min-width:90px; }
+  .bs-gbar-fill { height:100%; border-radius:999px; }
+  .bs-gbar-fill.bs-pct-hi { background:#2FA35A; }
+  .bs-gbar-fill.bs-pct-mid { background:#E3A21A; }
+  .bs-gbar-fill.bs-pct-lo { background:#E5484D; }
   .bs-sub { font-size: 10.5px; color: var(--text-secondary); margin-top: 2px; white-space: nowrap; }
   .bs-ok { color: var(--good-text); font-weight: 700; }
   .bs-no { color: var(--muted); }
@@ -1963,11 +1975,12 @@
         <div class="promo-stats">
           <div class="promo-stat"><span class="promo-stat-label">12월 신규모집 페스타 조건 충족 센터</span><span class="promo-stat-value">6개 / 25개</span></div>
           <div class="promo-stat"><span class="promo-stat-label">지원 예정 누계 (신규모집 페스타)</span><span class="promo-stat-value">270,000원</span></div>
+          <div class="promo-stat"><span class="promo-stat-label">신규 목표 달성률 (목표 제출 21개 / 25개 센터)</span><span class="promo-stat-value">24 / 82명 · 29%</span></div>
           <div class="promo-stat"><span class="promo-stat-label">집계 상태</span><span class="promo-stat-value" style="font-size:14px;">12월 진행중</span></div>
         </div>
         <div class="ref-formula-note">
           <b>안내:</b> ①은 센터의 영어교실 신규 회원 수 기준입니다. "전월 대비 순증"은 해당 월 실회원수가 전월 마감 실회원수보다 늘었는지로 판단했습니다(공문에 세부 정의가 없어 확인 후 조정될 수 있음).
-          진행 중인 달은 잠정치이며 월 마감 후 확정됩니다. ②·③은 접수형 이벤트라 실적 파일로 자동 집계되지 않습니다.
+          진행 중인 달은 잠정치이며 월 마감 후 확정됩니다. ②·③은 접수형 이벤트라 실적 파일로 자동 집계되지 않습니다.<br><b>목표 달성률:</b> 센터가 제출한 「26-27 빅시즌 목표」의 월별 신규회원 목표(12월~3월) 대비 영어교실 신규 인원 비율입니다. 실적이 집계된 달의 목표만 분모로 쓰며, 진행 중인 달은 잠정치입니다. 목표를 제출하지 않은 센터는 「목표 미제출」로 표시됩니다.
         </div>
       </div>
     </section>
@@ -1983,6 +1996,7 @@
                 <th style="text-align:left;" class="sortable-th sort-active" data-sort-key="name">센터<span class="sort-arrow">▲</span></th>
                 
                 <th class="sortable-th" data-sort-key="bs-202612">12월 신규회원<span class="sort-arrow"></span></th><th class="sortable-th" data-sort-key="bs-202701">1월 신규회원<span class="sort-arrow"></span></th><th class="sortable-th" data-sort-key="bs-202702">2월 신규회원<span class="sort-arrow"></span></th><th class="sortable-th" data-sort-key="bs-202703">3월 신규회원<span class="sort-arrow"></span></th>
+                <th class="sortable-th" data-sort-key="bs-goal">신규 목표 달성<span class="sort-arrow"></span></th>
                 <th class="sortable-th" data-sort-key="bs-total">지원 예정 금액 합계<span class="sort-arrow"></span></th>
               </tr>
             </thead>
@@ -1994,7 +2008,8 @@
             <div class="center-sub">박미형 사장님</div>
           </td>
           
-          <td class="num" data-key="bs-202612" data-sort-value="1"><b>1명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-202612" data-sort-value="1"><b>1명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">7명</span><span class="bs-goal-pct bs-pct-lo">14%</span></div><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">5명</span></div></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">5명</span></div></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">5명</span></div></td>
+          <td class="num" data-key="bs-goal" data-sort-value="14.3"><div><b>1</b> / 7명 <span class="bs-goal-pct bs-pct-lo">14%</span></div><div class="bs-gbar"><div class="bs-gbar-fill bs-pct-lo" style="width:14%"></div></div><div class="bs-sub">4개월 목표 22명</div></td>
           <td class="num" data-key="bs-total" data-sort-value="0"><b>0원</b></td>
         </tr>
 
@@ -2004,7 +2019,8 @@
             <div class="center-sub">전인숙 사장님</div>
           </td>
           
-          <td class="num" data-key="bs-202612" data-sort-value="3"><b>3명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-sub"><span class="bs-ok">30,000원</span> · 1만원/명</div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-202612" data-sort-value="3"><b>3명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">6명</span><span class="bs-goal-pct bs-pct-lo">50%</span></div><div class="bs-sub"><span class="bs-ok">30,000원</span> · 1만원/명</div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">5명</span></div></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">6명</span></div></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">8명</span></div></td>
+          <td class="num" data-key="bs-goal" data-sort-value="50.0"><div><b>3</b> / 6명 <span class="bs-goal-pct bs-pct-lo">50%</span></div><div class="bs-gbar"><div class="bs-gbar-fill bs-pct-lo" style="width:50%"></div></div><div class="bs-sub">4개월 목표 25명</div></td>
           <td class="num" data-key="bs-total" data-sort-value="30000"><b>30,000원</b></td>
         </tr>
 
@@ -2014,7 +2030,8 @@
             <div class="center-sub">권지희 사장님</div>
           </td>
           
-          <td class="num" data-key="bs-202612" data-sort-value="0"><b>0명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-202612" data-sort-value="0"><b>0명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">2명</span><span class="bs-goal-pct bs-pct-lo">0%</span></div><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">3명</span></div></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">2명</span></div></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">2명</span></div></td>
+          <td class="num" data-key="bs-goal" data-sort-value="0.0"><div><b>0</b> / 2명 <span class="bs-goal-pct bs-pct-lo">0%</span></div><div class="bs-gbar"><div class="bs-gbar-fill bs-pct-lo" style="width:0%"></div></div><div class="bs-sub">4개월 목표 9명</div></td>
           <td class="num" data-key="bs-total" data-sort-value="0"><b>0원</b></td>
         </tr>
 
@@ -2024,7 +2041,8 @@
             <div class="center-sub">편용준 사장님</div>
           </td>
           
-          <td class="num" data-key="bs-202612" data-sort-value="0"><b>0명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-202612" data-sort-value="0"><b>0명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">5명</span><span class="bs-goal-pct bs-pct-lo">0%</span></div><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">7명</span></div></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">9명</span></div></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">12명</span></div></td>
+          <td class="num" data-key="bs-goal" data-sort-value="0.0"><div><b>0</b> / 5명 <span class="bs-goal-pct bs-pct-lo">0%</span></div><div class="bs-gbar"><div class="bs-gbar-fill bs-pct-lo" style="width:0%"></div></div><div class="bs-sub">4개월 목표 33명</div></td>
           <td class="num" data-key="bs-total" data-sort-value="0"><b>0원</b></td>
         </tr>
 
@@ -2035,6 +2053,7 @@
           </td>
           
           <td class="num" data-key="bs-202612" data-sort-value="0"><b>0명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-goal" data-sort-value=""><span class="bs-wait">목표 미제출</span></td>
           <td class="num" data-key="bs-total" data-sort-value="0"><b>0원</b></td>
         </tr>
 
@@ -2044,7 +2063,8 @@
             <div class="center-sub">이현미 사장님</div>
           </td>
           
-          <td class="num" data-key="bs-202612" data-sort-value="0"><b>0명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-202612" data-sort-value="0"><b>0명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">3명</span><span class="bs-goal-pct bs-pct-lo">0%</span></div><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">10명</span></div></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">7명</span></div></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">10명</span></div></td>
+          <td class="num" data-key="bs-goal" data-sort-value="0.0"><div><b>0</b> / 3명 <span class="bs-goal-pct bs-pct-lo">0%</span></div><div class="bs-gbar"><div class="bs-gbar-fill bs-pct-lo" style="width:0%"></div></div><div class="bs-sub">4개월 목표 30명</div></td>
           <td class="num" data-key="bs-total" data-sort-value="0"><b>0원</b></td>
         </tr>
 
@@ -2054,7 +2074,8 @@
             <div class="center-sub">심보영 사장님</div>
           </td>
           
-          <td class="num" data-key="bs-202612" data-sort-value="0"><b>0명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-202612" data-sort-value="0"><b>0명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">2명</span><span class="bs-goal-pct bs-pct-lo">0%</span></div><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">2명</span></div></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">2명</span></div></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">5명</span></div></td>
+          <td class="num" data-key="bs-goal" data-sort-value="0.0"><div><b>0</b> / 2명 <span class="bs-goal-pct bs-pct-lo">0%</span></div><div class="bs-gbar"><div class="bs-gbar-fill bs-pct-lo" style="width:0%"></div></div><div class="bs-sub">4개월 목표 11명</div></td>
           <td class="num" data-key="bs-total" data-sort-value="0"><b>0원</b></td>
         </tr>
 
@@ -2064,7 +2085,8 @@
             <div class="center-sub">고대원 사장님</div>
           </td>
           
-          <td class="num" data-key="bs-202612" data-sort-value="0"><b>0명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-202612" data-sort-value="0"><b>0명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">3명</span><span class="bs-goal-pct bs-pct-lo">0%</span></div><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">4명</span></div></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">5명</span></div></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">6명</span></div></td>
+          <td class="num" data-key="bs-goal" data-sort-value="0.0"><div><b>0</b> / 3명 <span class="bs-goal-pct bs-pct-lo">0%</span></div><div class="bs-gbar"><div class="bs-gbar-fill bs-pct-lo" style="width:0%"></div></div><div class="bs-sub">4개월 목표 18명</div></td>
           <td class="num" data-key="bs-total" data-sort-value="0"><b>0원</b></td>
         </tr>
 
@@ -2074,7 +2096,8 @@
             <div class="center-sub">김선우 사장님</div>
           </td>
           
-          <td class="num" data-key="bs-202612" data-sort-value="0"><b>0명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-202612" data-sort-value="0"><b>0명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">1명</span><span class="bs-goal-pct bs-pct-lo">0%</span></div><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">2명</span></div></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">2명</span></div></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">2명</span></div></td>
+          <td class="num" data-key="bs-goal" data-sort-value="0.0"><div><b>0</b> / 1명 <span class="bs-goal-pct bs-pct-lo">0%</span></div><div class="bs-gbar"><div class="bs-gbar-fill bs-pct-lo" style="width:0%"></div></div><div class="bs-sub">4개월 목표 7명</div></td>
           <td class="num" data-key="bs-total" data-sort-value="0"><b>0원</b></td>
         </tr>
 
@@ -2084,7 +2107,8 @@
             <div class="center-sub">편용준 사장님</div>
           </td>
           
-          <td class="num" data-key="bs-202612" data-sort-value="2"><b>2명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-sub"><span class="bs-ok">30,000원</span> · 순증 1.5만원/명</div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-202612" data-sort-value="2"><b>2명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">6명</span><span class="bs-goal-pct bs-pct-lo">33%</span></div><div class="bs-sub"><span class="bs-ok">30,000원</span> · 순증 1.5만원/명</div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">4명</span></div></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">4명</span></div></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">10명</span></div></td>
+          <td class="num" data-key="bs-goal" data-sort-value="33.3"><div><b>2</b> / 6명 <span class="bs-goal-pct bs-pct-lo">33%</span></div><div class="bs-gbar"><div class="bs-gbar-fill bs-pct-lo" style="width:33%"></div></div><div class="bs-sub">4개월 목표 24명</div></td>
           <td class="num" data-key="bs-total" data-sort-value="30000"><b>30,000원</b></td>
         </tr>
 
@@ -2094,7 +2118,8 @@
             <div class="center-sub">이수형 사장님</div>
           </td>
           
-          <td class="num" data-key="bs-202612" data-sort-value="3"><b>3명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-sub"><span class="bs-ok">45,000원</span> · 순증 1.5만원/명</div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-202612" data-sort-value="3"><b>3명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">7명</span><span class="bs-goal-pct bs-pct-lo">43%</span></div><div class="bs-sub"><span class="bs-ok">45,000원</span> · 순증 1.5만원/명</div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">7명</span></div></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">8명</span></div></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">15명</span></div></td>
+          <td class="num" data-key="bs-goal" data-sort-value="42.9"><div><b>3</b> / 7명 <span class="bs-goal-pct bs-pct-lo">43%</span></div><div class="bs-gbar"><div class="bs-gbar-fill bs-pct-lo" style="width:43%"></div></div><div class="bs-sub">4개월 목표 37명</div></td>
           <td class="num" data-key="bs-total" data-sort-value="45000"><b>45,000원</b></td>
         </tr>
 
@@ -2104,7 +2129,8 @@
             <div class="center-sub">권미선 사장님</div>
           </td>
           
-          <td class="num" data-key="bs-202612" data-sort-value="1"><b>1명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-202612" data-sort-value="1"><b>1명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">5명</span><span class="bs-goal-pct bs-pct-lo">20%</span></div><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">5명</span></div></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">5명</span></div></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">5명</span></div></td>
+          <td class="num" data-key="bs-goal" data-sort-value="20.0"><div><b>1</b> / 5명 <span class="bs-goal-pct bs-pct-lo">20%</span></div><div class="bs-gbar"><div class="bs-gbar-fill bs-pct-lo" style="width:20%"></div></div><div class="bs-sub">4개월 목표 20명</div></td>
           <td class="num" data-key="bs-total" data-sort-value="0"><b>0원</b></td>
         </tr>
 
@@ -2114,7 +2140,8 @@
             <div class="center-sub">조성은 사장님</div>
           </td>
           
-          <td class="num" data-key="bs-202612" data-sort-value="0"><b>0명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-202612" data-sort-value="0"><b>0명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">3명</span><span class="bs-goal-pct bs-pct-lo">0%</span></div><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">3명</span></div></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">5명</span></div></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">5명</span></div></td>
+          <td class="num" data-key="bs-goal" data-sort-value="0.0"><div><b>0</b> / 3명 <span class="bs-goal-pct bs-pct-lo">0%</span></div><div class="bs-gbar"><div class="bs-gbar-fill bs-pct-lo" style="width:0%"></div></div><div class="bs-sub">4개월 목표 16명</div></td>
           <td class="num" data-key="bs-total" data-sort-value="0"><b>0원</b></td>
         </tr>
 
@@ -2124,7 +2151,8 @@
             <div class="center-sub">이정자 사장님</div>
           </td>
           
-          <td class="num" data-key="bs-202612" data-sort-value="3"><b>3명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-sub"><span class="bs-ok">45,000원</span> · 순증 1.5만원/명</div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-202612" data-sort-value="3"><b>3명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">6명</span><span class="bs-goal-pct bs-pct-lo">50%</span></div><div class="bs-sub"><span class="bs-ok">45,000원</span> · 순증 1.5만원/명</div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">8명</span></div></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">6명</span></div></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">10명</span></div></td>
+          <td class="num" data-key="bs-goal" data-sort-value="50.0"><div><b>3</b> / 6명 <span class="bs-goal-pct bs-pct-lo">50%</span></div><div class="bs-gbar"><div class="bs-gbar-fill bs-pct-lo" style="width:50%"></div></div><div class="bs-sub">4개월 목표 30명</div></td>
           <td class="num" data-key="bs-total" data-sort-value="45000"><b>45,000원</b></td>
         </tr>
 
@@ -2135,6 +2163,7 @@
           </td>
           
           <td class="num" data-key="bs-202612" data-sort-value="0"><b>0명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-goal" data-sort-value=""><span class="bs-wait">목표 미제출</span></td>
           <td class="num" data-key="bs-total" data-sort-value="0"><b>0원</b></td>
         </tr>
 
@@ -2144,7 +2173,8 @@
             <div class="center-sub">곽준홍 사장님</div>
           </td>
           
-          <td class="num" data-key="bs-202612" data-sort-value="1"><b>1명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-202612" data-sort-value="1"><b>1명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">1명</span><span class="bs-goal-pct bs-pct-hi">100%</span></div><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">2명</span></div></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">1명</span></div></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">1명</span></div></td>
+          <td class="num" data-key="bs-goal" data-sort-value="100.0"><div><b>1</b> / 1명 <span class="bs-goal-pct bs-pct-hi">100%</span></div><div class="bs-gbar"><div class="bs-gbar-fill bs-pct-hi" style="width:100%"></div></div><div class="bs-sub">4개월 목표 5명</div></td>
           <td class="num" data-key="bs-total" data-sort-value="0"><b>0원</b></td>
         </tr>
 
@@ -2154,7 +2184,8 @@
             <div class="center-sub">윤홍민 사장님</div>
           </td>
           
-          <td class="num" data-key="bs-202612" data-sort-value="1"><b>1명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-202612" data-sort-value="1"><b>1명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">8명</span><span class="bs-goal-pct bs-pct-lo">12%</span></div><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">5명</span></div></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">8명</span></div></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">5명</span></div></td>
+          <td class="num" data-key="bs-goal" data-sort-value="12.5"><div><b>1</b> / 8명 <span class="bs-goal-pct bs-pct-lo">12%</span></div><div class="bs-gbar"><div class="bs-gbar-fill bs-pct-lo" style="width:12%"></div></div><div class="bs-sub">4개월 목표 26명</div></td>
           <td class="num" data-key="bs-total" data-sort-value="0"><b>0원</b></td>
         </tr>
 
@@ -2164,7 +2195,8 @@
             <div class="center-sub">연경흠 사장님</div>
           </td>
           
-          <td class="num" data-key="bs-202612" data-sort-value="5"><b>5명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-sub"><span class="bs-ok">75,000원</span> · 순증 1.5만원/명</div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-202612" data-sort-value="5"><b>5명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">4명</span><span class="bs-goal-pct bs-pct-hi">125%</span></div><div class="bs-sub"><span class="bs-ok">75,000원</span> · 순증 1.5만원/명</div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">4명</span></div></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">4명</span></div></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">4명</span></div></td>
+          <td class="num" data-key="bs-goal" data-sort-value="125.0"><div><b>5</b> / 4명 <span class="bs-goal-pct bs-pct-hi">125%</span></div><div class="bs-gbar"><div class="bs-gbar-fill bs-pct-hi" style="width:100%"></div></div><div class="bs-sub">4개월 목표 16명</div></td>
           <td class="num" data-key="bs-total" data-sort-value="75000"><b>75,000원</b></td>
         </tr>
 
@@ -2174,7 +2206,8 @@
             <div class="center-sub">박미형 사장님</div>
           </td>
           
-          <td class="num" data-key="bs-202612" data-sort-value="1"><b>1명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-202612" data-sort-value="1"><b>1명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">2명</span><span class="bs-goal-pct bs-pct-lo">50%</span></div><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">2명</span></div></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">2명</span></div></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">3명</span></div></td>
+          <td class="num" data-key="bs-goal" data-sort-value="50.0"><div><b>1</b> / 2명 <span class="bs-goal-pct bs-pct-lo">50%</span></div><div class="bs-gbar"><div class="bs-gbar-fill bs-pct-lo" style="width:50%"></div></div><div class="bs-sub">4개월 목표 9명</div></td>
           <td class="num" data-key="bs-total" data-sort-value="0"><b>0원</b></td>
         </tr>
 
@@ -2185,6 +2218,7 @@
           </td>
           
           <td class="num" data-key="bs-202612" data-sort-value="0"><b>0명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-goal" data-sort-value=""><span class="bs-wait">목표 미제출</span></td>
           <td class="num" data-key="bs-total" data-sort-value="0"><b>0원</b></td>
         </tr>
 
@@ -2194,7 +2228,8 @@
             <div class="center-sub">정연곤 사장님</div>
           </td>
           
-          <td class="num" data-key="bs-202612" data-sort-value="0"><b>0명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-202612" data-sort-value="0"><b>0명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">2명</span><span class="bs-goal-pct bs-pct-lo">0%</span></div><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">2명</span></div></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">2명</span></div></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">2명</span></div></td>
+          <td class="num" data-key="bs-goal" data-sort-value="0.0"><div><b>0</b> / 2명 <span class="bs-goal-pct bs-pct-lo">0%</span></div><div class="bs-gbar"><div class="bs-gbar-fill bs-pct-lo" style="width:0%"></div></div><div class="bs-sub">4개월 목표 8명</div></td>
           <td class="num" data-key="bs-total" data-sort-value="0"><b>0원</b></td>
         </tr>
 
@@ -2204,7 +2239,8 @@
             <div class="center-sub">김아영 사장님</div>
           </td>
           
-          <td class="num" data-key="bs-202612" data-sort-value="0"><b>0명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-202612" data-sort-value="0"><b>0명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">1명</span><span class="bs-goal-pct bs-pct-lo">0%</span></div><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">1명</span></div></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">2명</span></div></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">2명</span></div></td>
+          <td class="num" data-key="bs-goal" data-sort-value="0.0"><div><b>0</b> / 1명 <span class="bs-goal-pct bs-pct-lo">0%</span></div><div class="bs-gbar"><div class="bs-gbar-fill bs-pct-lo" style="width:0%"></div></div><div class="bs-sub">4개월 목표 6명</div></td>
           <td class="num" data-key="bs-total" data-sort-value="0"><b>0원</b></td>
         </tr>
 
@@ -2214,7 +2250,8 @@
             <div class="center-sub">김영호 사장님</div>
           </td>
           
-          <td class="num" data-key="bs-202612" data-sort-value="3"><b>3명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-sub"><span class="bs-ok">45,000원</span> · 순증 1.5만원/명</div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-202612" data-sort-value="3"><b>3명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">6명</span><span class="bs-goal-pct bs-pct-lo">50%</span></div><div class="bs-sub"><span class="bs-ok">45,000원</span> · 순증 1.5만원/명</div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">5명</span></div></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">7명</span></div></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">8명</span></div></td>
+          <td class="num" data-key="bs-goal" data-sort-value="50.0"><div><b>3</b> / 6명 <span class="bs-goal-pct bs-pct-lo">50%</span></div><div class="bs-gbar"><div class="bs-gbar-fill bs-pct-lo" style="width:50%"></div></div><div class="bs-sub">4개월 목표 26명</div></td>
           <td class="num" data-key="bs-total" data-sort-value="45000"><b>45,000원</b></td>
         </tr>
 
@@ -2224,7 +2261,8 @@
             <div class="center-sub">조미경 사장님</div>
           </td>
           
-          <td class="num" data-key="bs-202612" data-sort-value="0"><b>0명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-202612" data-sort-value="0"><b>0명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">2명</span><span class="bs-goal-pct bs-pct-lo">0%</span></div><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">3명</span></div></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">3명</span></div></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span><div class="bs-goal-line"><span class="bs-goal-k">목표</span><span class="bs-goal-v">3명</span></div></td>
+          <td class="num" data-key="bs-goal" data-sort-value="0.0"><div><b>0</b> / 2명 <span class="bs-goal-pct bs-pct-lo">0%</span></div><div class="bs-gbar"><div class="bs-gbar-fill bs-pct-lo" style="width:0%"></div></div><div class="bs-sub">4개월 목표 11명</div></td>
           <td class="num" data-key="bs-total" data-sort-value="0"><b>0원</b></td>
         </tr>
 
@@ -2235,6 +2273,7 @@
           </td>
           
           <td class="num" data-key="bs-202612" data-sort-value="0"><b>0명</b> <span class="promo-live-tag">(진행중)</span><div class="bs-sub"><span class="bs-no">미충족 (신규 2명 미만)</span></div></td><td class="num" data-key="bs-202701" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202702" data-sort-value=""><span class="bs-wait">집계 전</span></td><td class="num" data-key="bs-202703" data-sort-value=""><span class="bs-wait">집계 전</span></td>
+          <td class="num" data-key="bs-goal" data-sort-value=""><span class="bs-wait">목표 미제출</span></td>
           <td class="num" data-key="bs-total" data-sort-value="0"><b>0원</b></td>
         </tr>
             </tbody>
